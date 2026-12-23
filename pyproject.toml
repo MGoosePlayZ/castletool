@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "castletool"
-version = "0.7.2"
+version = "0.7.3"
 description = "Deprecated. Please use castletool.net for a more up-to-date experience."
 readme = "README.md"
 authors = [

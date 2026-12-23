@@ -27,7 +27,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-CURRENT_VERSION = "0.7.1"
+CURRENT_VERSION = "0.7.3"
 PYPI_URL = "https://pypi.org/pypi/castletool/json"
 
 # ── optional deps ────────────────────────────────────────────────────────────
@@ -290,6 +290,18 @@ def resolve_path(raw: str) -> Path:
 
 def is_termux() -> bool:
     return "com.termux" in str(Path.home()) or os.environ.get("TERMUX_VERSION") is not None
+
+# ── deprecation notice ───────────────────────────────────────────────────────
+
+DEPRECATION_TITLE = "Castletool is DEPRECATED!!!"
+DEPRECATION_BODY = (
+    "Starting January 1st 2027, this package will no longer be maintained due "
+    "to major API changes. Please use castletool.net from now on, as it is "
+    "much more updated, and is much easier to use. Thank you for using "
+    "castletool for all this time.\n"
+    "\n"
+    "With much love, Enkay."
+)
 
 # ── update check ─────────────────────────────────────────────────────────────
 
@@ -3228,6 +3240,10 @@ def main():
     pb("═══════════════")
     pb("   Castletool   ")
     pb("═══════════════")
+    p()
+
+    print(f"{ERR}{DEPRECATION_TITLE}{RESET}")
+    p(DEPRECATION_BODY)
     p()
 
     check_for_update()

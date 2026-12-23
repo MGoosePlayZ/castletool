@@ -499,6 +499,10 @@ class CastletoolApp(App):
     def _flow(self) -> None:
         io = self.io
 
+        self.call_from_thread(self.log_line, ct.DEPRECATION_TITLE, "red")
+        io.p(ct.DEPRECATION_BODY)
+        io.p()
+
         ct.check_for_update()
         ct.ensure_dependencies()
 
